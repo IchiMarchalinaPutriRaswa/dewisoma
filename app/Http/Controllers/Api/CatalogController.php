@@ -9,10 +9,7 @@ use App\Models\Umkm;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/**
- * API publik (read-only) untuk katalog desa wisata.
- * Dipakai oleh halaman publik yang dibangun dengan Vue.js.
- */
+
 class CatalogController extends Controller
 {
     public function destinations(Request $request): JsonResponse

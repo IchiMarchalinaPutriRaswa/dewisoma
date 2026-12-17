@@ -59,9 +59,6 @@ class ReservationController extends Controller
         return redirect()->route('admin.reservations.index')->with('success', 'Reservasi berhasil dihapus.');
     }
 
-    /**
-     * Validasi input dan hitung total di sisi server (harga layanan × jumlah orang).
-     */
     private function payload(Request $request): array
     {
         $data = $request->validate([

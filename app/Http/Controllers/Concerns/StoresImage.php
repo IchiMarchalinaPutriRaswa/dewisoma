@@ -16,9 +16,6 @@ trait StoresImage
         ];
     }
 
-    /**
-     * Tentukan nilai kolom `image`: file upload > URL > nilai lama.
-     */
     protected function resolveImage(Request $request, string $folder, ?string $old = null): ?string
     {
         if ($request->hasFile('image_file')) {

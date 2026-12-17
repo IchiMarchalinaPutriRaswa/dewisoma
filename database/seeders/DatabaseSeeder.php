@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             'role' => User::ROLE_VISITOR,
         ]);
 
-        // ---- Destinasi
+        // Destinasi
         $wp = 'https://wisatadesasomongari.wordpress.com/wp-content/uploads/2018/08/';
         $destinations = [
             ['Curug Silangit', 'Wisata Alam', 'Desa Somongari, Kaligesing', 'Air terjun di kawasan Desa Somongari yang menjadi salah satu potensi wisata alam. Pengunjung dapat menikmati suasana alam dan jalur menuju kawasan curug.', $wp.'p_20170318_095418.jpg?w=1100'],
@@ -42,7 +42,7 @@ class DatabaseSeeder extends Seeder
             Destination::create(compact('name', 'category', 'location', 'description', 'image') + ['status' => 'Aktif']);
         }
 
-        // ---- UMKM
+        // UMKM
         $umkms = [
             ['Durian Somongari', 'Produk Pertanian Lokal', 'Petani Durian Somongari', 'Buah durian hasil kebun masyarakat Somongari yang menjadi salah satu komoditas unggulan desa.', 'images/durian.jpg'],
             ['Manggis Somongari', 'Produk Pertanian Lokal', 'Petani Manggis Somongari', 'Buah manggis lokal dari kebun masyarakat Somongari yang menjadi salah satu potensi hasil bumi desa.', 'images/manggis.jpg'],
@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
             Umkm::create(compact('name', 'category', 'owner', 'description', 'image') + ['contact' => '-', 'status' => 'Aktif']);
         }
 
-        // ---- Layanan wisata
+        // Layanan wisata
         $jelajah = Service::create([
             'name' => 'Jelajah Desa', 'category' => 'Paket Wisata', 'price' => 75000, 'unit' => 'orang',
             'description' => 'Pengalaman mengenal suasana desa dan potensi wisata Somongari.',
@@ -71,7 +71,7 @@ class DatabaseSeeder extends Seeder
             'image' => 'images/gazebo-pralapa.jpg', 'status' => 'Aktif',
         ]);
 
-        // ---- Reservasi contoh
+        // Reservasi contoh
         Reservation::create([
             'user_id' => $visitor->id, 'service_id' => $jelajah->id, 'visitor' => 'Keluarga Bapak Andi',
             'email' => $visitor->email, 'phone' => '081234567890', 'visit_date' => now()->addDays(4)->toDateString(),

@@ -7,12 +7,7 @@ use Illuminate\Support\Str;
 
 trait HasImage
 {
-    /**
-     * URL gambar siap pakai. Mendukung tiga bentuk nilai kolom `image`:
-     *  - URL penuh (https://...)
-     *  - path aset publik (images/xxx.jpg)
-     *  - path hasil upload di storage (destinations/xxx.jpg)
-     */
+
     protected function imageUrl(): Attribute
     {
         return Attribute::get(function () {
