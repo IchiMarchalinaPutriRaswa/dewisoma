@@ -1,0 +1,26 @@
+@extends('layouts.panel')
+@section('title', 'Reservasi Saya')
+@section('crumb', 'RESERVASI')
+@section('content')
+<div class="workspace-heading">
+    <div>
+        <div class="eyebrow">RIWAYAT PENGUNJUNG</div>
+        <h1>Reservasi Saya.</h1>
+        <p>Lihat status dan detail pengajuan kunjungan Anda.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ route('visitor.reservations.create') }}">＋ Reservasi Baru</a>
+</div>
+
+<div class="panel">
+    <div class="panel-head">
+        <div><h3>Daftar Reservasi</h3><p>{{ $items->total() }} reservasi tercatat.</p></div>
+        <form class="search-form" method="GET" action="{{ route('visitor.reservations.index') }}">
+            <input class="search-input" type="search" name="q" value="{{ request('q') }}" placeholder="⌕ Cari reservasi...">
+            <button class="btn btn-light btn-small" type="submit">Cari</button>
+            @if (request('q'))<a class="btn btn-outline btn-small" href="{{ route('visitor.reservations.index') }}">Reset</a>@endif
+        </form>
+    </div>
+    @include('visitor.reservations._table', ['rows' => $items, 'actions' => true])
+    {{ $items->links() }}
+</div>
+@endsection
