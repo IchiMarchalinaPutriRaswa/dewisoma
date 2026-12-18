@@ -113,8 +113,18 @@ class AuthController extends Controller
 
     private function redirectByRole(User $user)
     {
-        return redirect()->intended(
-            $user->isAdmin() ? route('admin.dashboard') : route('visitor.dashboard')
-        );
+        if ($user->isAdmin()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        if ($user->isVisitor()) {
+            return redirect()->route('visitor.dashboard');
+        }
+
+        Auth::logout();
+
+        return redirect()->route('login')->withErrors([
+            'email' => 'Role akun tidak dikenali. Silakan hubungi administrator.',
+        ]);
     }
 }

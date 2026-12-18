@@ -1,26 +1,38 @@
 @if ($paginator->hasPages())
-    <div class="pager">
-        <span>Halaman {{ $paginator->currentPage() }} dari {{ $paginator->lastPage() }} · {{ $paginator->total() }} data</span>
-        <nav aria-label="Navigasi halaman">
+    <nav class="pager" role="navigation" aria-label="Navigasi halaman">
+        <div class="pager-summary">
+            Menampilkan {{ $paginator->firstItem() ?? 0 }}–{{ $paginator->lastItem() ?? 0 }}
+            dari {{ $paginator->total() }} data
+        </div>
+
+        <div class="pager-links">
             @if ($paginator->onFirstPage())
-                <span class="page disabled">‹ Sebelumnya</span>
+                <span class="disabled">Sebelumnya</span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" rel="prev">‹ Sebelumnya</a>
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev">Sebelumnya</a>
             @endif
 
-            @foreach (range(max(1, $paginator->currentPage() - 2), min($paginator->lastPage(), $paginator->currentPage() + 2)) as $page)
-                @if ($page === $paginator->currentPage())
-                    <span class="page current">{{ $page }}</span>
-                @else
-                    <a href="{{ $paginator->url($page) }}">{{ $page }}</a>
+            @foreach ($elements as $element)
+                @if (is_string($element))
+                    <span class="disabled">{{ $element }}</span>
+                @endif
+
+                @if (is_array($element))
+                    @foreach ($element as $page => $url)
+                        @if ($page == $paginator->currentPage())
+                            <span class="current" aria-current="page">{{ $page }}</span>
+                        @else
+                            <a href="{{ $url }}">{{ $page }}</a>
+                        @endif
+                    @endforeach
                 @endif
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" rel="next">Berikutnya ›</a>
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next">Selanjutnya</a>
             @else
-                <span class="page disabled">Berikutnya ›</span>
+                <span class="disabled">Selanjutnya</span>
             @endif
-        </nav>
-    </div>
+        </div>
+    </nav>
 @endif

@@ -7,7 +7,6 @@ use Illuminate\Support\Str;
 
 trait HasImage
 {
-
     protected function imageUrl(): Attribute
     {
         return Attribute::get(function () {

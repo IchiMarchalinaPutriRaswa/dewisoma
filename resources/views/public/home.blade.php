@@ -20,14 +20,6 @@
     </div>
 </section>
 
-<div class="intro-strip">
-    <div class="container strip-inner">
-        <div class="strip-item"><b>{{ $destinationCount }}+</b><span>Informasi destinasi dan potensi wisata</span></div>
-        <div class="strip-item"><b>{{ $umkmCount }}+</b><span>Potensi produk dan UMKM lokal</span></div>
-        <div class="strip-item"><b>{{ $serviceCount }}+</b><span>Layanan wisata yang dapat dijelajahi</span></div>
-    </div>
-</div>
-
 <section class="section">
     <div class="container">
         <div class="section-head">
@@ -37,7 +29,7 @@
         <div class="cards">
             @foreach ($destinations as $d)
                 <article class="photo-card">
-                    <img src="{{ $d->image_url }}" alt="{{ $d->name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/placeholder.png') }}'">
+                    <img src="{{ $d->image_url }}" alt="{{ $d->name }}" loading="lazy">
                     <div class="photo-card-body">
                         <div class="card-meta"><span>{{ $d->category }}</span><span>Somongari</span></div>
                         <h3>{{ $d->name }}</h3>
@@ -75,7 +67,7 @@
         <div class="product-grid">
             @foreach ($umkms as $u)
                 <article class="product-card">
-                    <img src="{{ $u->image_url }}" alt="{{ $u->name }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('images/placeholder.png') }}'">
+                    <img src="{{ $u->image_url }}" alt="{{ $u->name }}" loading="lazy">
                     <div><b>{{ $u->name }}</b><p>{{ $u->description }}</p></div>
                 </article>
             @endforeach

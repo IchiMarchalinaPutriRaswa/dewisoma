@@ -13,17 +13,33 @@ class UmkmController extends Controller
 
     public function index(Request $request)
     {
-        $items = Umkm::search($request->input('q'))
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+        $categories = [
+            'Hasil Bumi' => 'Produk Pertanian Lokal',
+            'Produk Olahan' => 'Produk Olahan Lokal',
+            'Kuliner & Budaya' => 'Kuliner & Budaya',
+            'Kerajinan' => 'Kerajinan',
+            'Lainnya' => 'Lainnya',
+        ];
 
-        return view('admin.umkm.index', compact('items'));
+        $selectedCategory = $request->query('category');
+        if (! in_array($selectedCategory, array_values($categories), true)) {
+            $selectedCategory = null;
+        }
+
+        $query = Umkm::search($request->input('q'));
+
+        if ($selectedCategory !== null) {
+            $query->where('category', $selectedCategory);
+        }
+
+        $items = $query->latest()->paginate(10)->withQueryString();
+
+        return view('admin.umkm.index', compact('items', 'categories', 'selectedCategory'));
     }
 
     public function create()
     {
-        return view('admin.umkm.form', ['item' => new Umkm(['status' => 'Aktif'])]);
+        return view('admin.umkm.create', ['item' => new Umkm(['status' => 'Aktif'])]);
     }
 
     public function store(Request $request)
@@ -38,7 +54,7 @@ class UmkmController extends Controller
 
     public function edit(Umkm $umkm)
     {
-        return view('admin.umkm.form', ['item' => $umkm]);
+        return view('admin.umkm.create', ['item' => $umkm]);
     }
 
     public function update(Request $request, Umkm $umkm)

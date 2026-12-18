@@ -6,9 +6,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'DEWISOMA') — Desa Wisata Somongari</title>
     <meta name="description" content="DEWISOMA — Sistem Informasi Pengelolaan Desa Wisata Somongari.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/dewisoma.css') }}">
 </head>
 <body>
@@ -68,7 +65,7 @@
                 <p><a href="{{ route('services') }}">Paket &amp; Layanan Wisata</a><br><a href="{{ route('visitor.reservations.create') }}">Reservasi Wisata</a><br><a href="{{ route('login') }}">Masuk Pengunjung</a></p>
             </div>
         </div>
-        <div class="footer-bottom">© {{ date('Y') }} DEWISOMA · Sistem Informasi Pengelolaan Desa Wisata. Foto dokumentasi eksternal digunakan untuk kebutuhan desain dan perlu izin sebelum publikasi.</div>
+        <div class="footer-bottom">© {{ date('Y') }} DEWISOMA · Sistem Informasi Pengelolaan Desa Wisata.</div>
     </div>
 </footer>
 @stack('scripts')
