@@ -17,9 +17,8 @@
         <nav class="public-nav" id="publicNav">
             <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Beranda</a>
             <a href="{{ route('profile') }}" @class(['active' => request()->routeIs('profile')])>Profil Desa</a>
-            <a href="{{ route('destinations') }}" @class(['active' => request()->routeIs('destinations')])>Destinasi</a>
+            <a href="{{ route('wisata.index') }}" @class(['active' => request()->routeIs('wisata.*')])>Wisata</a>
             <a href="{{ route('umkm') }}" @class(['active' => request()->routeIs('umkm')])>UMKM</a>
-            <a href="{{ route('services') }}" @class(['active' => request()->routeIs('services')])>Layanan Wisata</a>
         </nav>
         <div class="header-actions">
             @guest
@@ -58,11 +57,11 @@
             </div>
             <div>
                 <h4>JELAJAHI</h4>
-                <p><a href="{{ route('profile') }}">Profil Desa</a><br><a href="{{ route('destinations') }}">Destinasi Wisata</a><br><a href="{{ route('umkm') }}">UMKM Lokal</a></p>
+                <p><a href="{{ route('profile') }}">Profil Desa</a><br><a href="{{ route('wisata.index') }}">Wisata</a><br><a href="{{ route('umkm') }}">UMKM Lokal</a></p>
             </div>
             <div>
-                <h4>LAYANAN</h4>
-                <p><a href="{{ route('services') }}">Paket &amp; Layanan Wisata</a><br><a href="{{ route('visitor.reservations.create') }}">Reservasi Wisata</a><br><a href="{{ route('login') }}">Masuk Pengunjung</a></p>
+                <h4>RESERVASI</h4>
+                <p><a href="{{ route('wisata.index') }}">Lihat Pilihan Wisata</a><br><a href="{{ route('visitor.reservations.create') }}">Buat Reservasi</a><br><a href="{{ route('login') }}">Masuk Pengunjung</a></p>
             </div>
         </div>
         <div class="footer-bottom">© {{ date('Y') }} DEWISOMA · Sistem Informasi Pengelolaan Desa Wisata.</div>

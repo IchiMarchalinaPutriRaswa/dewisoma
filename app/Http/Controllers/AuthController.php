@@ -114,11 +114,11 @@ class AuthController extends Controller
     private function redirectByRole(User $user)
     {
         if ($user->isAdmin()) {
-            return redirect()->route('admin.dashboard');
+            return redirect()->intended(route('admin.dashboard'));
         }
 
         if ($user->isVisitor()) {
-            return redirect()->route('visitor.dashboard');
+            return redirect()->intended(route('visitor.dashboard'));
         }
 
         Auth::logout();

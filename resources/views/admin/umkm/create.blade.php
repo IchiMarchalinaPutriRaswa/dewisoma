@@ -1,30 +1,23 @@
 @extends('layouts.panel')
-@section('title', $item->exists ? 'Edit UMKM' : 'Tambah UMKM')
+@section('title', 'Tambah UMKM')
 @section('crumb', 'UMKM')
 @section('content')
 <div class="workspace-heading">
-    <div>
-        <div class="eyebrow">FORM PENGELOLAAN DATA</div>
-        <h1>{{ $item->exists ? 'Edit UMKM' : 'Tambah UMKM' }}.</h1>
-    </div>
+    <div><div class="eyebrow">FORM PENGELOLAAN DATA</div><h1>Tambah UMKM.</h1></div>
 </div>
-
 <div class="panel panel-pad" style="max-width:820px">
-    <form method="POST" enctype="multipart/form-data" class="reservation-form"
-          action="{{ $item->exists ? route('admin.umkm.update', $item) : route('admin.umkm.store') }}">
+    <form method="POST" enctype="multipart/form-data" class="reservation-form" action="{{ route('admin.umkm.store') }}">
         @csrf
-        @if ($item->exists) @method('PUT') @endif
-
         <div class="form-field full">
             <label for="name">Nama usaha / produk</label>
-            <input id="name" name="name" value="{{ old('name', $item->name) }}" required>
+            <input id="name" name="name" value="{{ old('name') }}" required>
             @error('name')<p class="field-error">{{ $message }}</p>@enderror
         </div>
         <div class="form-field">
             <label for="category">Kategori</label>
             <select id="category" name="category" required>
-                @foreach (\App\Models\Umkm::CATEGORIES as $c)
-                    <option value="{{ $c }}" @selected(old('category', $item->category) === $c)>{{ $c }}</option>
+                @foreach (\App\Models\Umkm::CATEGORIES as $category)
+                    <option value="{{ $category }}" @selected(old('category') === $category)>{{ $category }}</option>
                 @endforeach
             </select>
             @error('category')<p class="field-error">{{ $message }}</p>@enderror
@@ -32,29 +25,35 @@
         <div class="form-field">
             <label for="status">Status</label>
             <select id="status" name="status" required>
-                @foreach (['Aktif', 'Tidak Aktif'] as $s)
-                    <option value="{{ $s }}" @selected(old('status', $item->status) === $s)>{{ $s }}</option>
+                @foreach (['Aktif', 'Tidak Aktif'] as $status)
+                    <option value="{{ $status }}" @selected(old('status', 'Aktif') === $status)>{{ $status }}</option>
                 @endforeach
             </select>
             @error('status')<p class="field-error">{{ $message }}</p>@enderror
         </div>
         <div class="form-field">
             <label for="owner">Pemilik / kelompok</label>
-            <input id="owner" name="owner" value="{{ old('owner', $item->owner) }}" required>
+            <input id="owner" name="owner" value="{{ old('owner') }}" required>
             @error('owner')<p class="field-error">{{ $message }}</p>@enderror
         </div>
         <div class="form-field">
-            <label for="contact">Kontak</label>
-            <input id="contact" name="contact" value="{{ old('contact', $item->contact) }}">
+            <label for="contact">Kontak (opsional)</label>
+            <input id="contact" name="contact" value="{{ old('contact') }}" placeholder="Nomor WhatsApp jika tersedia">
+            <small class="form-help">Jika belum ada kontak yang dapat dipublikasikan, bagian ini boleh dikosongkan.</small>
             @error('contact')<p class="field-error">{{ $message }}</p>@enderror
         </div>
         <div class="form-field full">
             <label for="description">Deskripsi</label>
-            <textarea id="description" name="description" required>{{ old('description', $item->description) }}</textarea>
+            <textarea id="description" name="description" required>{{ old('description') }}</textarea>
             @error('description')<p class="field-error">{{ $message }}</p>@enderror
         </div>
-
-        @include('partials.image-field', ['item' => $item])
+        <div class="form-field full">
+            <label for="image_file">Foto (opsional)</label>
+            <img class="img-preview" src="{{ asset('images/placeholder.png') }}" alt="Pratinjau foto">
+            <input id="image_file" type="file" name="image_file" accept="image/jpeg,image/png,image/webp">
+            <small class="form-help">Pilih JPG, PNG, atau WebP. Ukuran maksimal 2 MB. Jika tidak diisi, placeholder akan digunakan.</small>
+            @error('image_file')<p class="field-error">{{ $message }}</p>@enderror
+        </div>
 
         <div class="form-field full form-actions">
             <button class="btn btn-primary" type="submit">Simpan Data</button>

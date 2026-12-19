@@ -6,16 +6,19 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\Visitor;
 use Illuminate\Support\Facades\Route;
 
-// Halaman publik
+/* Halaman publik */
 Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/profil-desa', 'profile')->name('profile');
-    Route::get('/destinasi', 'destinations')->name('destinations');
+    Route::get('/wisata', 'wisata')->name('wisata.index');
     Route::get('/umkm', 'umkm')->name('umkm');
-    Route::get('/layanan-wisata', 'services')->name('services');
 });
 
-// Autentikasi
+/* Alamat lama diarahkan ke menu Wisata yang sudah terintegrasi. */
+Route::redirect('/destinasi', '/wisata', 301);
+Route::redirect('/layanan-wisata', '/wisata', 301);
+
+/* Autentikasi */
 Route::middleware('guest')->controller(AuthController::class)->group(function () {
     Route::get('/login', 'showLogin')->name('login');
     Route::post('/login', 'login')->middleware('throttle:10,1');
@@ -36,25 +39,48 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-//Area admin
+// Area Admin
 Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
-        Route::resource('destinations', Admin\DestinationController::class)->except('show');
-        Route::resource('umkm', Admin\UmkmController::class)->except('show');
-        Route::resource('services', Admin\ServiceController::class)->except('show');
+        // Destinasi dan layanan dikelola dari satu menu dan satu kelompok halaman Wisata.
+        Route::get('/wisata', [Admin\WisataController::class, 'index'])->name('wisata.index');
+        Route::get('/wisata/create/{type}', [Admin\WisataController::class, 'create'])
+            ->whereIn('type', ['destinasi', 'layanan'])
+            ->name('wisata.create');
+        Route::post('/wisata/{type}', [Admin\WisataController::class, 'store'])
+            ->whereIn('type', ['destinasi', 'layanan'])
+            ->name('wisata.store');
+        Route::get('/wisata/{type}/{id}/edit', [Admin\WisataController::class, 'edit'])
+            ->whereIn('type', ['destinasi', 'layanan'])
+            ->whereNumber('id')
+            ->name('wisata.edit');
+        Route::put('/wisata/{type}/{id}', [Admin\WisataController::class, 'update'])
+            ->whereIn('type', ['destinasi', 'layanan'])
+            ->whereNumber('id')
+            ->name('wisata.update');
+        Route::delete('/wisata/{type}/{id}', [Admin\WisataController::class, 'destroy'])
+            ->whereIn('type', ['destinasi', 'layanan'])
+            ->whereNumber('id')
+            ->name('wisata.destroy');
 
-        // Admin hanya dapat melihat pengajuan dan memperbarui status reservasi.
+        Route::resource('umkm', Admin\UmkmController::class)->except('show');
+
+        // Admin hanya melihat pengajuan dan memperbarui status reservasi.
         Route::get('/reservations', [Admin\ReservationController::class, 'index'])
             ->name('reservations.index');
         Route::patch('/reservations/{reservation}/status', [Admin\ReservationController::class, 'updateStatus'])
             ->name('reservations.update-status');
+
+        // Tautan lama tetap diarahkan ke halaman Wisata terpadu.
+        Route::redirect('/destinations', '/admin/wisata', 301);
+        Route::redirect('/services', '/admin/wisata', 301);
     });
 
-// Area pengunjung
+// Area Pengunjung
 Route::middleware(['auth', 'role:pengunjung'])
     ->prefix('pengunjung')
     ->name('visitor.')

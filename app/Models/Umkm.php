@@ -2,22 +2,13 @@
 
 namespace App\Models;
 
-use App\Models\Concerns\HasImage;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Umkm extends Model
 {
-    use HasImage;
-
     protected $fillable = [
-        'name',
-        'category',
-        'owner',
-        'contact',
-        'description',
-        'image',
-        'status',
+        'name', 'category', 'owner', 'contact', 'description', 'image', 'status',
     ];
 
     public const CATEGORIES = [

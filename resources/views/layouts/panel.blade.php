@@ -30,13 +30,11 @@
                 <a class="side-link @if(request()->routeIs('admin.dashboard')) active @endif"
                    href="{{ route('admin.dashboard') }}">Dashboard</a>
 
-                <div class="nav-label">DATA MASTER</div>
-                <a class="side-link @if(request()->routeIs('admin.destinations.*')) active @endif"
-                   href="{{ route('admin.destinations.index') }}">Destinasi Wisata</a>
+                <div class="nav-label">PENGELOLAAN</div>
+                <a class="side-link @if(request()->routeIs('admin.wisata.*')) active @endif"
+                   href="{{ route('admin.wisata.index') }}">Wisata</a>
                 <a class="side-link @if(request()->routeIs('admin.umkm.*')) active @endif"
                    href="{{ route('admin.umkm.index') }}">Pelaku Usaha &amp; UMKM</a>
-                <a class="side-link @if(request()->routeIs('admin.services.*')) active @endif"
-                   href="{{ route('admin.services.index') }}">Layanan Wisata</a>
 
                 <div class="nav-label">RESERVASI</div>
                 <a class="side-link @if(request()->routeIs('admin.reservations.*')) active @endif"

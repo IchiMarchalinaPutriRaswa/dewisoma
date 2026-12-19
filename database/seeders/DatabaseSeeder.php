@@ -13,7 +13,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun demo: updateOrCreate mencegah duplikasi saat seeder dijalankan ulang.
+        // AKUN ADMINISTRATOR.
         User::updateOrCreate(
             ['email' => 'admin@dewisoma.id'],
             [
@@ -24,27 +24,28 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
+        // AKUN PENGUNJUNG.
         $visitor = User::updateOrCreate(
-            ['email' => 'pengunjung@demo.id'],
+            ['email' => 'pengunjung@dewisoma.id'],
             [
-                'name' => 'Pengunjung Demo',
+                'name' => 'Pengunjung',
                 'phone' => '081234567891',
                 'password' => 'Pengunjung123!',
                 'role' => User::ROLE_VISITOR,
             ]
         );
 
-        // Destinasi. Foto lokal memakai nama file yang tersedia di public/images.
-        // Dua foto dokumentasi destinasi tetap memakai URL JPG sumber yang sudah ada.
+        // FOTO DOKUMENTASI DESTINASI.
         $wp = 'https://wisatadesasomongari.wordpress.com/wp-content/uploads/2018/08/';
 
+        // DATA DESTINASI WISATA.
         $destinations = [
             [
                 'name' => 'Curug Silangit',
                 'category' => 'Wisata Alam',
                 'location' => 'Desa Somongari, Kaligesing',
                 'description' => 'Air terjun di kawasan Desa Somongari yang menjadi salah satu potensi wisata alam. Pengunjung dapat menikmati suasana alam dan jalur menuju kawasan curug.',
-                'image' => $wp.'p_20170318_095418.jpg?w=1100',
+                'image' => $wp . 'p_20170318_095418.jpg?w=1100',
                 'status' => 'Aktif',
             ],
             [
@@ -60,15 +61,7 @@ class DatabaseSeeder extends Seeder
                 'category' => 'Wisata Sejarah',
                 'location' => 'Dusun Trembelang, Somongari',
                 'description' => 'Rumah kelahiran W.R. Soepratman yang menjadi ruang untuk mengenal sejarah komponis Indonesia.',
-                'image' => $wp.'rumah-wr-supratman-2.jpg?w=712',
-                'status' => 'Aktif',
-            ],
-            [
-                'name' => 'Jalur Wisata Curug Silangit',
-                'category' => 'Jelajah Kampung',
-                'location' => 'Desa Somongari, Kaligesing',
-                'description' => 'Jalur pejalan kaki dan jembatan bambu menuju kawasan wisata Curug Silangit.',
-                'image' => $wp.'p_20170318_114216.jpg?w=1000',
+                'image' => $wp . 'rumah-wr-supratman-2.jpg?w=712',
                 'status' => 'Aktif',
             ],
             [
@@ -88,7 +81,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Produk hasil bumi dan UMKM menggunakan file JPG yang tersedia di public/images.
+        // DATA UMKM.
         $umkms = [
             [
                 'name' => 'Durian Somongari',
@@ -144,7 +137,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // Layanan wisata. Foto edukasi menggunakan foto lokal Gazebo Pralapa.
+        // DATA LAYANAN WISATA.
         $jelajah = Service::updateOrCreate(
             ['name' => 'Jelajah Desa'],
             [
@@ -152,7 +145,7 @@ class DatabaseSeeder extends Seeder
                 'price' => 75000,
                 'unit' => 'orang',
                 'description' => 'Pengalaman mengenal suasana desa dan potensi wisata Somongari.',
-                'image' => $wp.'p_20170318_114216.jpg?w=1000',
+                'image' => $wp . 'p_20170318_114216.jpg?w=1000',
                 'status' => 'Aktif',
             ]
         );
@@ -164,12 +157,12 @@ class DatabaseSeeder extends Seeder
                 'price' => 25000,
                 'unit' => 'orang',
                 'description' => 'Kunjungan edukatif untuk mengenal sejarah W.R. Soepratman.',
-                'image' => $wp.'rumah-wr-supratman-2.jpg?w=712',
+                'image' => $wp . 'rumah-wr-supratman-2.jpg?w=712',
                 'status' => 'Aktif',
             ]
         );
 
-        Service::updateOrCreate(
+        $edukasi = Service::updateOrCreate(
             ['name' => 'Wisata Edukasi & Hasil Bumi'],
             [
                 'category' => 'Wisata Edukasi',
@@ -181,7 +174,32 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // Data reservasi demo dibuat idempotent agar tidak berulang saat seeder dijalankan.
+        // HUBUNGAN DESTINASI DENGAN LAYANAN WISATA.
+
+        // Layanan Jelajah Desa.
+        $jelajah->destinations()->sync(
+            Destination::whereIn('name', [
+                'Curug Silangit',
+                'Festival Jolenan Somongari',
+            ])->pluck('id')->all()
+        );
+
+        // Layanan Wisata Edukasi & Hasil Bumi.
+        $edukasi->destinations()->sync(
+            Destination::where('name', 'Gazebo Pralapa')
+                ->pluck('id')
+                ->all()
+        );
+
+        // Layanan Wisata Sejarah W.R. Soepratman.
+        $sejarah->destinations()->sync(
+            Destination::where('name', 'Memorial House W.R. Soepratman')
+                ->pluck('id')
+                ->all()
+        );
+
+        // DATA RESERVASI DEMO.
+
         Reservation::updateOrCreate(
             [
                 'email' => $visitor->email,
@@ -190,8 +208,8 @@ class DatabaseSeeder extends Seeder
             [
                 'user_id' => $visitor->id,
                 'service_id' => $jelajah->id,
-                'visitor' => 'Keluarga Pengunjung Demo',
-                'phone' => $visitor->phone ?? '081234567891',
+                'visitor' => $visitor->name,
+                'phone' => $visitor->phone,
                 'visit_date' => now()->addDays(4)->toDateString(),
                 'people' => 4,
                 'total' => 4 * $jelajah->price,

@@ -27,7 +27,6 @@ class UmkmController extends Controller
         }
 
         $query = Umkm::search($request->input('q'));
-
         if ($selectedCategory !== null) {
             $query->where('category', $selectedCategory);
         }
@@ -39,32 +38,38 @@ class UmkmController extends Controller
 
     public function create()
     {
-        return view('admin.umkm.create', ['item' => new Umkm(['status' => 'Aktif'])]);
+        return view('admin.umkm.create', [
+            'item' => new Umkm(['status' => 'Aktif']),
+        ]);
     }
 
     public function store(Request $request)
     {
         $data = $this->validated($request);
         $data['image'] = $this->resolveImage($request, 'umkm');
+        unset($data['image_file']);
 
         Umkm::create($data);
 
-        return redirect()->route('admin.umkm.index')->with('success', 'Data UMKM berhasil ditambahkan.');
+        return redirect()->route('admin.umkm.index')
+            ->with('success', 'Data UMKM berhasil ditambahkan.');
     }
 
     public function edit(Umkm $umkm)
     {
-        return view('admin.umkm.create', ['item' => $umkm]);
+        return view('admin.umkm.edit', ['item' => $umkm]);
     }
 
     public function update(Request $request, Umkm $umkm)
     {
         $data = $this->validated($request);
         $data['image'] = $this->resolveImage($request, 'umkm', $umkm->image);
+        unset($data['image_file']);
 
         $umkm->update($data);
 
-        return redirect()->route('admin.umkm.index')->with('success', 'Data UMKM berhasil diperbarui.');
+        return redirect()->route('admin.umkm.index')
+            ->with('success', 'Data UMKM berhasil diperbarui.');
     }
 
     public function destroy(Umkm $umkm)
@@ -72,7 +77,8 @@ class UmkmController extends Controller
         $this->deleteImage($umkm->image);
         $umkm->delete();
 
-        return redirect()->route('admin.umkm.index')->with('success', 'Data UMKM berhasil dihapus.');
+        return redirect()->route('admin.umkm.index')
+            ->with('success', 'Data UMKM berhasil dihapus.');
     }
 
     private function validated(Request $request): array
