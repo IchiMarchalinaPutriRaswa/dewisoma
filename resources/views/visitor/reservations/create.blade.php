@@ -18,8 +18,7 @@
     @if ($services->isEmpty())
         <div class="panel-pad"><p class="table-empty">Belum ada layanan wisata yang tersedia. Silakan coba lagi nanti.</p></div>
     @else
-    {{-- Vue.js: estimasi biaya dihitung langsung di browser; total final tetap dihitung server. --}}
-    <div class="panel-pad" id="booking" v-cloak>
+    <div class="panel-pad">
         <form method="POST" action="{{ route('visitor.reservations.store') }}" class="reservation-form">
             @csrf
             <div class="form-field">
@@ -33,8 +32,16 @@
             </div>
             <div class="form-field">
                 <label for="service_id">Layanan wisata</label>
-                <select id="service_id" name="service_id" v-model.number="serviceId" required>
-                    <option v-for="s in services" :key="s.id" :value="s.id">@{{ s.name }} — @{{ rupiah(s.price) }}/@{{ s.unit }}</option>
+                <select id="service_id" name="service_id" required>
+                    @foreach ($services as $service)
+                        <option
+                            value="{{ $service->id }}"
+                            data-price="{{ $service->price }}"
+                            @selected((int) $selected === $service->id)
+                        >
+                            {{ $service->name }} — {{ $service->price_formatted }}/{{ $service->unit }}
+                        </option>
+                    @endforeach
                 </select>
                 @error('service_id')<p class="field-error">{{ $message }}</p>@enderror
             </div>
@@ -45,7 +52,7 @@
             </div>
             <div class="form-field">
                 <label for="people">Jumlah pengunjung</label>
-                <input id="people" type="number" name="people" min="1" max="100" v-model.number="people" required>
+                <input id="people" type="number" name="people" min="1" max="100" value="{{ old('people', 2) }}" required>
                 @error('people')<p class="field-error">{{ $message }}</p>@enderror
             </div>
             <div class="form-field">
@@ -60,8 +67,8 @@
             </div>
             <div class="form-field full est-box">
                 <label>Estimasi biaya</label>
-                <b>@{{ rupiah(total) }}</b>
-                <small>Biaya akhir dikonfirmasi oleh pengelola.</small>
+                <b id="estimated-total">Rp 0</b>
+                <small>Biaya akhir dihitung kembali oleh sistem dan dikonfirmasi oleh pengelola.</small>
             </div>
             <div class="form-field full">
                 <button class="btn btn-primary" type="submit">Kirim Pengajuan Reservasi →</button>
@@ -74,23 +81,31 @@
 
 @if ($services->isNotEmpty())
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script>
-    const { createApp, ref, computed } = Vue;
+    document.addEventListener('DOMContentLoaded', function () {
+        const serviceSelect = document.getElementById('service_id');
+        const peopleInput = document.getElementById('people');
+        const totalLabel = document.getElementById('estimated-total');
 
-    createApp({
-        setup() {
-            const services = @json($services);
-            const serviceId = ref(@json($selected));
-            const people = ref(@json((int) old('people', 2)));
+        if (!serviceSelect || !peopleInput || !totalLabel) return;
 
-            const current = computed(() => services.find(s => s.id === serviceId.value));
-            const total = computed(() => (current.value ? current.value.price : 0) * (Number(people.value) || 0));
-            const rupiah = (n) => 'Rp ' + new Intl.NumberFormat('id-ID').format(n || 0);
+        const rupiah = new Intl.NumberFormat('id-ID', {
+            style: 'currency',
+            currency: 'IDR',
+            maximumFractionDigits: 0
+        });
 
-            return { services, serviceId, people, total, rupiah };
-        },
-    }).mount('#booking');
+        function updateEstimate() {
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const price = Number(selectedOption?.dataset.price || 0);
+            const people = Math.max(0, Number(peopleInput.value || 0));
+            totalLabel.textContent = rupiah.format(price * people);
+        }
+
+        serviceSelect.addEventListener('change', updateEstimate);
+        peopleInput.addEventListener('input', updateEstimate);
+        updateEstimate();
+    });
 </script>
 @endpush
 @endif

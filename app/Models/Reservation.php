@@ -3,15 +3,18 @@
 namespace App\Models;
 
 use App\Support\Format;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['code', 'user_id', 'service_id', 'visitor', 'email', 'phone', 'visit_date', 'people', 'total', 'status', 'note'])]
 class Reservation extends Model
 {
+    protected $fillable = [
+        'code', 'user_id', 'service_id', 'visitor', 'email', 'phone',
+        'visit_date', 'people', 'total', 'status', 'note',
+    ];
+
     public const STATUSES = ['Menunggu', 'Dikonfirmasi', 'Lunas', 'Dibatalkan'];
 
     protected function casts(): array
@@ -25,7 +28,6 @@ class Reservation extends Model
 
     protected static function booted(): void
     {
-        // Kode reservasi dibuat otomatis setelah ID tersedia, mis. DWS-0007.
         static::created(function (Reservation $reservation) {
             if (! $reservation->code) {
                 $reservation->code = 'DWS-'.str_pad((string) $reservation->id, 4, '0', STR_PAD_LEFT);

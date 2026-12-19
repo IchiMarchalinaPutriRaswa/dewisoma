@@ -24,11 +24,12 @@ class ReservationController extends Controller
     public function create(Request $request)
     {
         $services = Service::active()->orderBy('name')->get(['id', 'name', 'price', 'unit']);
+        $requestedId = (int) old('service_id', $request->query('service'));
+        $selected = $services->contains('id', $requestedId)
+            ? $requestedId
+            : ($services->first()->id ?? null);
 
-        return view('visitor.reservations.create', [
-            'services' => $services,
-            'selected' => (int) old('service_id', $request->integer('service')) ?: ($services->first()->id ?? null),
-        ]);
+        return view('visitor.reservations.create', compact('services', 'selected'));
     }
 
     public function store(Request $request)
@@ -55,7 +56,7 @@ class ReservationController extends Controller
             ->with('success', 'Pengajuan reservasi berhasil dikirim. Admin akan memprosesnya.');
     }
 
-    /** Pengunjung hanya boleh membatalkan reservasi miliknya yang masih "Menunggu". */
+    /** Pengunjung hanya boleh membatalkan reservasi miliknya yang masih Menunggu. */
     public function destroy(Request $request, Reservation $reservation)
     {
         abort_unless($reservation->user_id === $request->user()->id, 403);
