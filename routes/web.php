@@ -85,17 +85,35 @@ Route::middleware(['auth', 'role:pengunjung'])
     ->prefix('pengunjung')
     ->name('visitor.')
     ->group(function () {
-        Route::get('/', [Visitor\DashboardController::class, 'index'])->name('dashboard');
 
+        Route::get('/', [Visitor\DashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // Reservasi
         Route::get('/reservasi', [Visitor\ReservationController::class, 'index'])
             ->name('reservations.index');
+
         Route::get('/reservasi/buat', [Visitor\ReservationController::class, 'create'])
             ->name('reservations.create');
+
         Route::post('/reservasi', [Visitor\ReservationController::class, 'store'])
             ->name('reservations.store');
+
+        // Edit dan update reservasi
+        Route::get('/reservasi/{reservation}/edit', [Visitor\ReservationController::class, 'edit'])
+            ->name('reservations.edit');
+
+        Route::put('/reservasi/{reservation}', [Visitor\ReservationController::class, 'update'])
+            ->name('reservations.update');
+
+        // Batalkan reservasi
         Route::delete('/reservasi/{reservation}', [Visitor\ReservationController::class, 'destroy'])
             ->name('reservations.destroy');
 
-        Route::get('/profil', [Visitor\ProfileController::class, 'edit'])->name('profile.edit');
-        Route::put('/profil', [Visitor\ProfileController::class, 'update'])->name('profile.update');
+        // Profil
+        Route::get('/profil', [Visitor\ProfileController::class, 'edit'])
+            ->name('profile.edit');
+
+        Route::put('/profil', [Visitor\ProfileController::class, 'update'])
+            ->name('profile.update');
     });
