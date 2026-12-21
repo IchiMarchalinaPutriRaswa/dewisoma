@@ -11,7 +11,7 @@
     <a class="btn btn-primary" href="{{ route('admin.umkm.create') }}">＋ Tambah UMKM</a>
 </div>
 
-<div class="panel">
+<div class="panel umkm-panel">
     <div class="panel-head">
         <div><h3>Daftar UMKM</h3><p>{{ $items->total() }} data ditemukan</p></div>
         <form class="search-form" method="GET" action="{{ route('admin.umkm.index') }}">

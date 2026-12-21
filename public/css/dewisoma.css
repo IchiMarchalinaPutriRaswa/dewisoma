@@ -1756,3 +1756,7 @@ a.btn {
         flex-direction: column;
     }
 }
+
+.umkm-panel > .panel-head {
+    border-bottom: none;
+}
